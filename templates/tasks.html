@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+	<a class="btn btn-link px-0" href="/user-stories">&larr; Volver</a>
+
+	{% if not_found %}
+		<div class="alert alert-danger" role="alert">
+			La historia de usuario solicitada no existe.
+		</div>
+	{% else %}
+		<h1 class="mb-3">Tasks</h1>
+
+		{% if db_error %}
+			<div class="alert alert-warning" role="alert">
+				<strong>Aviso:</strong> no se pudo consultar MySQL. Detalle: {{ db_error }}
+			</div>
+		{% endif %}
+
+		{% if user_story %}
+			<div class="card mb-4">
+				<div class="card-body">
+					<h5 class="card-title">User Story #{{ user_story.id }}</h5>
+					<div class="row">
+						<div class="col-md-6"><strong>Project:</strong> {{ user_story.project }}</div>
+						<div class="col-md-6"><strong>Role:</strong> {{ user_story.role }}</div>
+						<div class="col-md-6"><strong>Goal:</strong> {{ user_story.goal }}</div>
+						<div class="col-md-6"><strong>Priority:</strong> {{ user_story.priority.value if user_story.priority else user_story.priority }}</div>
+					</div>
+				</div>
+			</div>
+		{% endif %}
+
+		<div class="table-responsive">
+			<table class="table table-striped align-middle">
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Title</th>
+						<th>Priority</th>
+						<th>Status</th>
+						<th>Effort hours</th>
+						<th>Assigned to</th>
+						<th>Created at</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for tarea in tasks %}
+						<tr>
+							<td>{{ tarea.id }}</td>
+							<td>{{ tarea.title }}</td>
+							<td>{{ tarea.priority.value if tarea.priority else tarea.priority }}</td>
+							<td>{{ tarea.status.value if tarea.status else tarea.status }}</td>
+							<td>{{ tarea.effort_hours }}</td>
+							<td>{{ tarea.assigned_to }}</td>
+							<td>{{ tarea.created_at }}</td>
+							<td class="text-nowrap">
+								<form method="post" action="/user-stories/{{ user_story.id }}/tasks/{{ tarea.id }}/delete" class="d-inline" onsubmit="return confirm('¿Eliminar esta tarea? Esta acción no se puede deshacer.');">
+									<button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+								</form>
+							</td>
+						</tr>
+					{% else %}
+						<tr>
+							<td colspan="8" class="text-muted">No hay tareas asociadas.</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	{% endif %}
+{% endblock %}

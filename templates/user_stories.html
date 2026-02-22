@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Historias de Usuarios{% endblock %}
+
+{% block content %}
+	<h1 class="mb-4">Historias de Usuarios</h1>
+
+	<div class="card mb-4">
+		<div class="card-body">
+			<h5 class="card-title">OpenAI</h5>
+			<form method="post" action="/user-stories">
+				<div class="mb-3">
+					<label for="prompt" class="form-label">Prompt</label>
+					<textarea class="form-control" id="prompt" name="prompt" rows="4" placeholder="Describe la historia de usuario..."></textarea>
+				</div>
+				<button type="submit" class="btn btn-primary">Crear historia con inteligencia artificial</button>
+			</form>
+		</div>
+	</div>
+
+	{% if db_error %}
+		<div class="alert alert-warning" role="alert">
+			<strong>Aviso:</strong> no se pudo consultar MySQL. Detalle: {{ db_error }}
+		</div>
+	{% endif %}
+
+	<div class="table-responsive">
+		<table class="table table-striped align-middle">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Project</th>
+					<th>Role</th>
+					<th>Goal</th>
+					<th>Priority</th>
+					<th>Story points</th>
+					<th>Effort hours</th>
+					<th>Created at</th>
+					<th>Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for historia in user_stories %}
+					<tr>
+						<td>{{ historia.id }}</td>
+						<td>{{ historia.project }}</td>
+						<td>{{ historia.role }}</td>
+						<td>{{ historia.goal }}</td>
+						<td>{{ historia.priority.value if historia.priority else historia.priority }}</td>
+						<td>{{ historia.story_points }}</td>
+						<td>{{ historia.effort_hours }}</td>
+						<td>{{ historia.created_at }}</td>
+						<td class="text-nowrap">
+							<a class="btn btn-sm btn-outline-secondary" href="/user-stories/{{ historia.id }}/tasks">Ver tareas</a>
+							<form method="post" action="/user-stories/{{ historia.id }}/generate-tasks" class="d-inline">
+								<button type="submit" class="btn btn-sm btn-success">Generar tareas</button>
+							</form>
+							<form method="post" action="/user-stories/{{ historia.id }}/delete" class="d-inline" onsubmit="return confirm('¿Eliminar esta historia y todas sus tareas? Esta acción no se puede deshacer.');">
+								<button type="submit" class="btn btn-sm btn-danger">Eliminar historia</button>
+							</form>
+						</td>
+					</tr>
+				{% else %}
+					<tr>
+						<td colspan="9" class="text-muted">No hay historias registradas.</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Dependencias del proyecto (instalar dentro del entorno virtual).
+#
+# En pasos posteriores se añadirá Flask y cualquier dependencia necesaria.
+
+Flask>=3.0
+openai
+
+# Entregable 3 (FASE 1) - Persistencia MySQL + validación
+SQLAlchemy>=2.0
+PyMySQL>=1.1
+pydantic>=2.0
+python-dotenv>=1.0
+cryptography>=41.0

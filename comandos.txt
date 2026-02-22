@@ -1,0 +1,18 @@
+crear contenedor mysql
+docker run --name mysql-e3 `
+  -e MYSQL_ROOT_PASSWORD=tu_password_root `
+  -e MYSQL_DATABASE=proyecto_ia `
+  -p 3306:3306 `
+  -v mysql_e3_data:/var/lib/mysql `
+  -d mysql:8.0
+
+test de conexión  docker exec -it mysql-e3 mysql -uroot -p
+
+listar conteneores corriendo
+	docker ps
+detener contenedor
+	docker stop mysql-e3
+arrancar contenedor
+	docker start mysql-e3
+Entrar a mysql  
+  docker exec -it mysql-e3 mysql -uroot -p
